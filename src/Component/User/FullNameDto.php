@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Component\User;
 
-use http\Client\Curl\User;
 use Symfony\Component\Serializer\Attribute\Groups;
 
-class FullNameDto {
+readonly class FullNameDto {
     public function __construct(
         #[Groups(['user:read', 'user:write'])]
         private string $givenName,
