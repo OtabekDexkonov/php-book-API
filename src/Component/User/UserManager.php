@@ -6,12 +6,15 @@ namespace App\Component\User;
 
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ObjectRepository;
 
-readonly class UserManager
+class UserManager
 {
-    public function __construct(
-        private EntityManagerInterface $entityManager
-    ) {
+    private ObjectRepository $userRepository;
+
+    public function __construct(private readonly EntityManagerInterface $entityManager)
+    {
+        $this->userRepository = $this->entityManager->getRepository(User::class);
     }
 
     public function save(User $user, bool $isNeedFlush = false): void
@@ -21,5 +24,10 @@ readonly class UserManager
         if ($isNeedFlush) {
             $this->entityManager->flush();
         }
+    }
+
+    public function findOneByEmail(string $email): ?User
+    {
+        return $this->userRepository->findOneBy(['email' => $email]);
     }
 }
